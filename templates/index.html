@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Fake News Detection</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header class="top-nav">
+    <div class="logo">
+        <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Logo">
+        Fake News Detection
+    </div>
+    <div class="flower-container">
+        <a href="/dashboard" class="flower-btn">✿</a>
+    </div>
+    <div class="nav-links">
+        <button id="theme-toggle-button" class="theme-toggle" onclick="toggleDarkMode()">🌙 Dark Mode</button>
+        <a class="btn-outline" href="/login">Login</a>
+        <a class="btn" href="/signup">Sign Up</a>
+    </div>
+</header>
+
+<div class="hero">
+    <div class="hero-text">
+        <h1>Detect Fake News with <span class="highlight">AI Intelligence</span></h1>
+        <p>Protect yourself from the spread of misinformation. Our platform uses state-of-the-art machine learning to analyze article credibility, helping you verify facts and navigate the digital landscape with confidence.</p>
+        <div class="hero-btns">
+            <a class="btn" href="/login">Check News Now &rarr;</a>
+            <a class="btn-outline" href="/how-it-works">Learn More</a>
+        </div>
+    </div>
+    <div>
+        <img src="{{ url_for('static', filename='images/news.png') }}" width="400">
+    </div>
+</div>
+<div class="features">
+
+    <div class="feature-box">
+        <img src="{{ url_for('static', filename='images/ai.png') }}">
+        <h3>AI Powered</h3>
+        <p>Advanced machine learning detects fake news accurately.</p>
+    </div>
+
+    <div class="feature-box">
+        <img src="{{ url_for('static', filename='images/speed.png') }}">
+        <h3>Fast & Accurate</h3>
+        <p>Get results instantly with high accuracy.</p>
+    </div>
+
+    <div class="feature-box">
+        <img src="{{ url_for('static', filename='images/secure.png') }}">
+        <h3>Secure & Reliable</h3>
+        <p>Your data is safe and protected.</p>
+    </div>
+
+</div>
+
+<footer class="footer">
+    <div class="footer-content">
+        <div class="footer-about">
+            <div class="footer-logo">
+                <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Logo">
+                Fake News Detection
+            </div>
+            <p>Our platform leverages state-of-the-art AI technology to help you navigate the complex world of digital information. We provide instant, accurate credibility checks to protect users from the spread of misinformation.</p>
+        </div>
+        <div class="footer-contact">
+            <h3>Stay Connected</h3>
+            <div class="footer-social-links">
+                <a href="https://www.linkedin.com/in/maham-mushtaq-969121349?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank"><img src="{{ url_for('static', filename='images/linkedin.png') }}" alt="LinkedIn"></a>
+                <a href="https://www.instagram.com/jhopearmy_78?igsh=MTNnajRpZWlrcHd1NA==" target="_blank"><img src="{{ url_for('static', filename='images/instagram.png') }}" alt="Instagram"></a>
+                <a href="mailto:mahammushtaq832@gmail.com"><img src="{{ url_for('static', filename='images/gmail.png') }}" alt="Gmail"></a>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        &copy; 2024 Fake News Detection. All rights reserved.
+    </div>
+</footer>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

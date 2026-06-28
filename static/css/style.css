@@ -1,0 +1,1239 @@
+/* RESET */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: radial-gradient(circle at center, #E8ECEF 0%, #CFD8DC 100%);
+    transition: background 0.5s ease, color 0.5s ease;
+}
+
+/* Smooth theme transition for all major UI components */
+.top-nav, .sidebar, .footer, .hero, .features, .result-card, .analysis-box, 
+.process-box, .history-table, .sidebar a, .nav-links a, .logo, 
+.feature-box img, .footer-logo img, a, .logo img, .sidebar img,
+.login-box, .history-table th, .history-table td, .content, 
+.result-header h3, .confidence-score strong, .analysis-box span {
+    transition: background 0.5s ease, color 0.5s ease, border-color 0.5s ease, filter 0.5s ease, box-shadow 0.5s ease;
+}
+
+/* TOP NAVBAR */
+.top-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    background: linear-gradient(180deg, #FFFFFF 0%, #E0E0E0 100%);
+    border-bottom: 1px solid #EAEAEA; /* Keeping EAEAEA as it's a very light border, not a main silver color */
+    position: relative;
+    overflow: hidden;
+}
+
+.logo {
+    font-weight: bold;
+    color: #444;
+    display: flex;
+    align-items: center;
+}
+
+.logo img {
+    width: 30px;
+    margin-right: 8px;
+    filter: brightness(0) saturate(100%) invert(40%);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 15px; /* Clean, consistent spacing between all items on the line */
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #666;
+    font-weight: 500;
+}
+
+.nav-links a:hover {
+    color: #212121;
+}
+
+/* BUTTONS (GRADIENT) */
+.btn, .primary-btn {
+    background: linear-gradient(135deg, #444444 0%, #666666 50%, #444444 100%);
+    background-size: 200% auto;
+    color: #ffffff !important;
+    font-weight: 600;
+    padding: 10px 20px;
+    border-radius: 6px;
+    text-decoration: none;
+    border: none;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    cursor: pointer;
+    transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    display: inline-block;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn:hover, .primary-btn:hover {
+    background-position: right center;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    transform: translateY(-1px);
+}
+
+.btn::after, .primary-btn::after {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -100%;
+    width: 40%;
+    height: 200%;
+    background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.4), transparent);
+    transform: rotate(30deg);
+    transition: 0.8s;
+}
+
+.btn:hover::after, .primary-btn:hover::after {
+    left: 150%;
+}
+
+.btn-outline {
+    background: linear-gradient(135deg, #ffffff 0%, #bdc3c7 50%, #95a5a6 100%);
+    background-size: 200% auto;
+    color: #333333 !important; /* Lightened from pure black */
+    padding: 10px 20px;
+    border-radius: 6px;
+    text-decoration: none;
+    border: 1px solid #212121;
+    display: inline-block;
+    transition: 0.5s;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-outline:hover {
+    background-position: right center;
+    border-color: #212121;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+/* HERO SECTION */
+.hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 60px;
+    background: radial-gradient(circle, #ECEFF1 0%, #B0BEC5 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-text {
+    max-width: 500px;
+}
+
+.hero-btns {
+    display: flex;
+    margin-top: 20px;
+    align-items: center;
+    gap: 20px;
+}
+
+.hero-text h1 {
+    font-size: 42px;
+    margin-bottom: 20px;
+}
+
+.highlight {
+    color: #000000 !important; /* Force black to eliminate any remaining blue tint */
+    text-decoration: none;
+    text-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    font-weight: bold;
+}
+
+.hero img {
+    width: 400px;
+    filter: grayscale(100%) brightness(1.2) contrast(1.1);
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 230px;
+    height: 100%;
+    background: linear-gradient(180deg, #ECEFF1 0%, #CFD8DC 100%);
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    top: 0;
+    padding: 20px;
+    border-right: 1px solid #EAEAEA;
+    overflow: hidden;
+}
+
+.sidebar h3 {
+    display: flex;
+    align-items: center;
+    color: #444;
+}
+
+.sidebar h3 img {
+    width: 25px;
+    margin-right: 8px;
+    filter: brightness(0) saturate(100%) invert(40%);
+}
+
+/* SIDEBAR LINKS */
+.sidebar a {
+    display: flex;
+    align-items: center;
+    margin: 15px 0;
+    color: #666;
+    text-decoration: none;
+    padding: 8px;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+.sidebar a img {
+    width: 20px;
+    margin-right: 10px;
+    filter: brightness(0) saturate(100%) invert(40%);
+}
+
+/* HOVER + ACTIVE */
+.sidebar a:hover {
+    background: rgba(255, 255, 255, 0.5);
+    color: #444;
+}
+
+/* CONTENT AREA */
+.content {
+    margin-left: 250px;
+    padding: 40px;
+}
+
+.dashboard-nav {
+    padding: 20px 40px;
+    justify-content: space-between;
+}
+
+.nav-brand {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+}
+
+.brand-name {
+    display: block;
+    font-size: 1.15em;
+    font-weight: 700;
+    color: #202d44;
+}
+
+.brand-tag {
+    margin: 6px 0 0;
+    color: #5c6f83;
+    font-size: 0.95em;
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.theme-toggle {
+    background: rgba(255, 255, 255, 0.88);
+    border: 1px solid rgba(33, 37, 41, 0.08);
+    color: #2c3e50;
+    padding: 10px 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.dashboard-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 26px;
+}
+
+.dashboard-header h1 {
+    margin: 0;
+    font-size: 2.5rem;
+    color: #243b55;
+}
+
+.dashboard-header p {
+    margin: 14px 0 0;
+    color: #5c6f83;
+    max-width: 680px;
+    line-height: 1.75;
+}
+
+.dashboard-cta .btn {
+    min-width: 180px;
+}
+
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+    margin-bottom: 28px;
+}
+
+.status-card {
+    border-radius: 20px;
+    background: #ffffff;
+    padding: 24px;
+    box-shadow: 0 18px 38px rgba(35, 60, 86, 0.08);
+    border: 1px solid rgba(37, 67, 109, 0.08);
+}
+
+.status-card h3 {
+    margin: 0;
+    color: #34495e;
+    letter-spacing: 0.02em;
+    font-size: 0.95rem;
+}
+
+.status-card .metric {
+    margin: 18px 0 0;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #1f334a;
+    line-height: 1.4;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1.45fr 0.95fr;
+    gap: 24px;
+}
+
+.dashboard-panel {
+    background: #ffffff;
+    border-radius: 24px;
+    padding: 32px;
+    border: 1px solid rgba(37, 67, 109, 0.08);
+    box-shadow: 0 18px 40px rgba(35, 60, 86, 0.08);
+}
+
+.dashboard-panel h2 {
+    margin-top: 0;
+    color: #21324a;
+}
+
+.dashboard-panel p {
+    color: #5c6f83;
+    line-height: 1.75;
+}
+
+.panel-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-top: 18px;
+}
+
+.summary-list {
+    display: grid;
+    gap: 16px;
+    margin: 24px 0 24px;
+}
+
+.summary-list div {
+    background: #f7f9fd;
+    border-radius: 18px;
+    padding: 18px 20px;
+    border: 1px solid rgba(67, 109, 160, 0.1);
+}
+
+.summary-list strong {
+    display: block;
+    margin-bottom: 8px;
+    color: #2c3e54;
+}
+
+.summary-list p {
+    margin: 0;
+    color: #5c6f83;
+}
+
+.sidebar a.active,
+.sidebar a:hover {
+    background: linear-gradient(90deg, rgba(237, 244, 255, 0.9), rgba(222, 234, 255, 0.9));
+    color: #1f3f72;
+}
+
+.sidebar a.active img,
+.sidebar a:hover img {
+    filter: none;
+}
+
+textarea {
+    width: 100%;
+    min-height: 190px;
+    padding: 20px;
+    border: 1px solid rgba(72, 94, 123, 0.16);
+    border-radius: 22px;
+    resize: vertical;
+    outline: none;
+    background: linear-gradient(180deg, rgba(255,255,255,0.96), rgba(242,248,255,0.95));
+    box-shadow: 0 20px 45px rgba(76, 104, 146, 0.08), inset 0 1px 0 rgba(255,255,255,0.8);
+    color: #2c3e50;
+    font-size: 1rem;
+    line-height: 1.7;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+textarea:focus {
+    border-color: rgba(41, 128, 185, 0.55);
+    box-shadow: 0 20px 55px rgba(76, 104, 146, 0.14), inset 0 1px 0 rgba(255,255,255,0.95);
+    transform: translateY(-1px);
+}
+
+textarea::placeholder {
+    color: #7d8da3;
+    opacity: 1;
+}
+
+/* THEME LINKS (Fixes "Feeling Curious" blue color) */
+a:not(.btn):not(.primary-btn):not(.btn-outline),
+a:not(.btn):not(.primary-btn):not(.btn-outline):visited,
+a:not(.btn):not(.primary-btn):not(.btn-outline):link {
+    color: currentColor !important;
+    font-weight: bold;
+    text-decoration: none;
+    border-bottom: 1px solid currentColor;
+    transition: 0.3s;
+}
+
+.content a:not(.btn):not(.primary-btn):not(.btn-outline):link {
+    color: #666 !important;
+}
+
+/* Hover effect for theme links in LIGHT mode */
+a:not(.btn):not(.primary-btn):not(.btn-outline):hover,
+.content a:hover {
+    color: #212121 !important; /* Darken slightly on hover */
+    border-bottom-color: #212121; /* Darker border on hover */
+}
+
+/* TEXTAREA */
+textarea {
+    width: 100%;
+    height: 150px;
+    padding: 12px; /* Keeping EAEAEA as it's a very light border, not a main silver color */
+    border: 1px solid #EAEAEA;
+    border-radius: 6px;
+    resize: none;
+    outline: none;
+}
+
+.age-finder-inputs input {
+    padding: 10px;
+    border: 1px solid #EAEAEA; /* Keeping EAEAEA as it's a very light border, not a main silver color */
+    border-radius: 6px;
+    outline: none;
+}
+
+/* LOGIN BOX */
+.login-box {
+    width: 320px;
+    margin: 100px auto;
+    background: linear-gradient(145deg, #3d3d3d 0%, #555555 100%); /* Lightened Chromium Steel */
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+    position: relative;
+    z-index: 2; /* Ensure the box stays above background effects */
+    border: 1px solid #444;
+    overflow: hidden;
+}
+
+.login-box h2 {
+    margin-bottom: 20px;
+    color: #ffffff !important; /* Brilliant white for dark background */
+    position: relative;
+    z-index: 5; /* Forces the header above the shine layer */
+}
+
+.status-msg {
+    display: none;
+    font-size: 13px;
+    padding: 10px;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.status-msg.success {
+    background: #E7F9E7;
+    color: #28a745;
+    border: 1px solid #D4EDDA;
+}
+
+.status-msg.error {
+    background: #FFEAEA;
+    color: #dc3545;
+    border: 1px solid #F5C6CB;
+}
+
+.login-box label {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    margin-top: 15px;
+    color: #ffffff !important; /* Pure white for maximum visibility on dark chrome */
+}
+
+.login-box input {
+    width: 100%;
+    margin: 8px 0;
+    padding: 10px; /* Keeping EAEAEA as it's a very light border, not a main silver color */
+    border: 1px solid #EAEAEA;
+    border-radius: 6px;
+    box-sizing: border-box;
+    background: #ffffff !important; /* Ensure input boxes are white */
+    color: #000000 !important; /* Ensure typed text is black */
+}
+
+.auth-options {
+    text-align: right;
+    margin-bottom: 15px;
+}
+
+.auth-options a, .auth-footer a {
+    font-size: 13px;
+    color: #ffffff !important; /* Bright white links for "Sign In" / "Sign Up" visibility */
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.auth-footer {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 14px;
+    color: #ffffff; /* Bright white text for footer descriptions */
+}
+
+.buttons {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    margin-top: 20px;
+}
+
+@keyframes spin {
+    100% { transform: rotate(360deg); }
+}
+
+/* RESULT BOX */
+.result-box {
+    background: linear-gradient(135deg, #ECEFF1 0%, #CFD8DC 100%);
+    border-left: 6px solid #424242;
+    padding: 20px;
+    border-radius: 8px;
+    font-weight: bold;
+    color: #333;
+    width: 320px;
+}
+
+/* CENTER ALIGN (PROCESS PAGE) */
+.center {
+    text-align: center;
+    margin-top: 120px;
+}
+.features {
+    display: flex;
+    justify-content: space-around;
+    padding: 50px; /* Changed background to new silver */
+    background: #ECEFF1;
+}
+
+.feature-box {
+    text-align: center;
+    width: 250px;
+}
+
+.feature-box img {
+    width: 60px;
+    margin-bottom: 15px;
+    filter: brightness(0) saturate(100%) invert(20%);
+}
+
+.feature-box h3 {
+    margin-bottom: 10px;
+}
+.loader {
+    width: 70px;
+    height: 70px;
+    border: 6px solid #CFD8DC; 
+    border-top: 6px solid #212121;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin: 20px auto;
+}
+.process-box {
+    background: linear-gradient(145deg, #FFFFFF 0%, #ECEFF1 100%);
+    border: 1px solid #CFD8DC;
+    padding: 40px;
+    width: 400px;
+    margin: auto;
+    margin-top: 100px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.process-box h2 {
+    color: #212121;
+    margin-bottom: 20px;
+}
+
+.process-box p {
+    margin-top: 20px;
+    color: #333;
+}
+
+.process-box small {
+    color: #888;
+}
+
+/* FOOTER */
+.footer {
+    background: linear-gradient(135deg, #3d3d3d 0%, #555555 50%, #3d3d3d 100%);
+    background-size: 200% auto;
+    color: white;
+    padding: 60px 40px 20px 40px;
+    margin-top: 80px;
+    transition: 1s;
+    position: relative;
+    overflow: hidden;
+}
+
+.footer:hover {
+    background-position: right center;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    max-width: 1100px;
+    margin: auto;
+    gap: 40px;
+}
+
+.footer-about {
+    max-width: 450px;
+}
+
+.footer-logo {
+    display: flex;
+    align-items: center;
+    font-weight: bold;
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.footer-logo img {
+    width: 30px;
+    margin-right: 10px;
+    filter: brightness(0) invert(1); /* Makes the purple logo white for visibility */
+}
+
+.footer-about p {
+    font-size: 14px;
+    line-height: 1.6;
+    opacity: 0.9;
+}
+
+.footer-contact h3 {
+    margin-bottom: 20px;
+}
+
+.footer-social-links {
+    display: flex;
+    gap: 15px;
+}
+
+.footer-social-links a {
+    display: inline-block;
+    color: white;
+    text-decoration: none;
+    opacity: 0.8;
+    transition: 0.3s;
+}
+
+.footer-social-links img {
+    width: 24px;
+    height: 24px;
+    filter: brightness(0) invert(1); /* Makes the icons white */
+}
+
+.footer-social-links a:hover {
+    opacity: 1;
+    transform: translateY(-3px); /* Subtle lift on hover */
+}
+
+.footer-bottom {
+    text-align: center;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 13px;
+    opacity: 0.7;
+}
+
+/* RESULT PAGE STYLES */
+.result-card {
+    background: linear-gradient(135deg, #FFFFFF 0%, #ECEFF1 50%, #B0BEC5 100%);
+    padding: 30px; /* Adjusted gradient to new silver shades */
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+    margin-bottom: 30px;
+    border: 1px solid #D1D1D1;
+    display: block;
+    position: relative;
+    overflow: hidden;
+}
+
+.result-card::after {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -150%;
+    width: 30%;
+    height: 200%;
+    background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transform: rotate(30deg);
+    animation: glintLoop 8s infinite;
+    pointer-events: none;
+}
+
+.result-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.result-header h3 {
+    margin: 0;
+    color: #28a745;
+    font-size: 24px;
+}
+
+.confidence-score {
+    margin-left: auto;
+    text-align: right;
+}
+
+.confidence-score strong {
+    font-size: 28px;
+    color: #212121;
+    display: block;
+}
+
+.progress {
+    background: #D1D1D1;
+    height: 12px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    width: 92.45%;
+    height: 100%;
+    background: linear-gradient(90deg, #424242, #bdbdbd);
+}
+
+.analysis-box {
+    background: rgba(255, 255, 255, 0.7);
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid #D1D1D1;
+    margin-bottom: 30px;
+    position: relative;
+    overflow: hidden;
+}
+
+.analysis-box ul {
+    list-style: none;
+    padding: 0;
+}
+
+.analysis-box li {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0; /* Changed border color to new silver shade */
+    border-bottom: 1px solid #D1D1D1;
+}
+
+.analysis-box span {
+    font-weight: bold;
+    color: #212121;
+}
+
+/* HISTORY TABLE STYLES */
+.history-table {
+    width: 100%;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    border-collapse: collapse;
+    margin-top: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    border: 1px solid #CFD8DC;
+}
+
+.history-table th {
+    background: linear-gradient(135deg, #212121 0%, #616161 50%, #212121 100%);
+    color: white;
+    padding: 15px;
+    text-align: left;
+    font-weight: 500;
+}
+
+.history-table td {
+    padding: 15px;
+    border-bottom: 1px solid #ECEFF1;
+    color: #333;
+    font-size: 14px;
+}
+
+.history-table tr:hover {
+    background: #F5F7F9;
+    transition: 0.3s;
+}
+
+.badge {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    display: inline-block;
+}
+
+.badge.real { background: #E7F9E7; color: #28a745; border: 1px solid #D4EDDA; }
+.badge.fake { background: #FFEAEA; color: #dc3545; border: 1px solid #F5C6CB; }
+
+.action-cell {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.delete-icon-btn {
+    background: none;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+    color: #dc3545;
+    padding: 5px;
+    border-radius: 4px;
+    transition: 0.3s;
+}
+
+.delete-icon-btn:hover {
+    background: rgba(220, 53, 69, 0.1);
+    transform: scale(1.2);
+}
+
+/* PROFILE SPECIFIC STYLES */
+.profile-info-container {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.profile-avatar-container {
+    position: relative;
+    width: 112px;
+    height: 112px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #424242 0%, #bdbdbd 50%, #424242 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.profile-avatar-container::after {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -100%;
+    width: 40%;
+    height: 200%;
+    background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.8), transparent);
+    transform: rotate(30deg);
+    animation: glintLoop 6s infinite;
+}
+
+@keyframes glintLoop {
+    0% { left: -120%; }
+    15% { left: 120%; }
+    100% { left: 120%; }
+}
+
+.profile-avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: white;
+    position: relative;
+    z-index: 1;
+    filter: brightness(0) saturate(100%) invert(20%);
+}
+
+.user-bio h3 {
+    margin: 0;
+    font-size: 24px;
+    color: #333;
+}
+
+.user-bio p {
+    margin: 5px 0 15px 0;
+    color: #666;
+    font-size: 14px;
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+.page-header h2 {
+    margin: 0;
+    font-size: 2rem;
+    color: #1f2937;
+}
+
+.subtitle {
+    margin: 8px 0 0;
+    color: #5f6f85;
+    max-width: 680px;
+    line-height: 1.6;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+}
+
+.profile-grid {
+    display: grid;
+    gap: 24px;
+    grid-template-columns: 1.1fr 1.4fr;
+    align-items: start;
+}
+
+.profile-panel {
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    border-radius: 24px;
+    box-shadow: 0 22px 45px rgba(24, 31, 42, 0.08);
+    padding: 28px;
+}
+
+.profile-summary {
+    margin-top: 18px;
+    display: grid;
+    gap: 12px;
+}
+
+.profile-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.profile-badges .badge {
+    padding: 6px 12px;
+    background: rgba(34, 197, 94, 0.12);
+    color: #166534;
+    border-radius: 999px;
+    font-size: 0.85rem;
+}
+
+.profile-stats {
+    margin-top: 14px;
+    padding: 18px;
+    background: #f8fafc;
+    border-radius: 18px;
+    text-align: center;
+    color: #334155;
+}
+
+.profile-stats span {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+}
+
+.profile-stats strong {
+    font-size: 2rem;
+    color: #111827;
+}
+
+.profile-details h4 {
+    margin-top: 0;
+    margin-bottom: 22px;
+    color: #1f2937;
+}
+
+.profile-fields {
+    display: grid;
+    gap: 16px;
+}
+
+.profile-field {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 18px;
+    border-radius: 16px;
+    background: #f8fafc;
+    border: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+.profile-field span {
+    color: #64748b;
+    font-size: 0.95rem;
+}
+
+.profile-field strong {
+    color: #0f172a;
+    font-size: 0.98rem;
+}
+
+.profile-actions {
+    display: flex;
+    gap: 16px;
+    margin-top: 24px;
+    flex-wrap: wrap;
+}
+
+@media (max-width: 980px) {
+    .profile-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 620px) {
+    .page-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+/* PASSWORD TOGGLE STYLES */
+.password-container {
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: center;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 12px;
+    cursor: pointer;
+    color: #212121;
+    font-size: 18px;
+    user-select: none;
+}
+
+.toggle-password.slashed::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    background: currentColor;
+    transform: rotate(45deg);
+    top: 50%;
+    left: 0;
+    pointer-events: none;
+}
+
+/* SURPRISE ANIMATION */
+.surprise-card {
+    animation: bounceIn 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+@keyframes bounceIn {
+    0% { opacity: 0; transform: scale(0.3); }
+    50% { opacity: 1; transform: scale(1.05); }
+    70% { transform: scale(0.9); }
+    100% { transform: scale(1); }
+}
+
+/* HIDDEN FLOWER BUTTON */
+.flower-btn {
+    text-decoration: none;
+    color: #bdbdbd;
+    font-size: 10px;
+    opacity: 0.1;
+    margin-left: 4px;
+    cursor: default;
+    transition: opacity 0.3s;
+}
+
+.flower-btn:hover {
+    opacity: 0.8;
+    cursor: pointer;
+}
+
+/* GLOBAL SHINE EFFECT FOR ALL MAJOR CONTAINERS */
+.top-nav::before, .sidebar::before, .hero::before, .footer::before, .login-box::before, .process-box::before {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -150%;
+    width: 30%;
+    height: 200%;
+    background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.7), transparent); /* Increased shine intensity */
+    transform: rotate(30deg);
+    animation: glintLoop 10s infinite;
+    pointer-events: none;
+    z-index: 0; /* Changed from 1 to 0 so it doesn't cover the text */
+}
+
+/* THEME TOGGLE BUTTON STYLES */
+.theme-toggle {
+    background: #ffffff;
+    border: 1px solid #212121;
+    color: #444;
+    padding: 8px 15px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    margin: 0; /* Margin removed in favor of container gap */
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 130px;
+}
+
+.theme-toggle:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    background-color: #f8f9fa;
+}
+
+body.dark-mode .theme-toggle {
+    background: #333333;
+    color: #ffffff;
+    border-color: #555555;
+    box-shadow: 0 4px 20px rgba(255, 255, 255, 0.05);
+}
+
+/* DARK MODE OVERRIDES */
+body.dark-mode {
+    background: radial-gradient(circle at center, #2c2c2c 0%, #121212 100%);
+    color: #ffffff;
+}
+
+body.dark-mode .top-nav, 
+body.dark-mode .sidebar, 
+body.dark-mode .footer {
+    background: #1a1a1a;
+    border-color: #333;
+}
+
+body.dark-mode .logo, 
+body.dark-mode .nav-links a, 
+body.dark-mode .sidebar a, 
+body.dark-mode .sidebar h3,
+body.dark-mode .hero-text h1,
+body.dark-mode .user-bio h3,
+body.dark-mode .hero-text p {
+    color: #ffffff !important;
+}
+
+body.dark-mode .logo img, 
+body.dark-mode .sidebar img, 
+body.dark-mode .feature-box img,
+body.dark-mode .footer-logo img {
+    filter: brightness(0) invert(1) !important;
+}
+
+body.dark-mode .hero,
+body.dark-mode .features {
+    background: #212121;
+}
+
+body.dark-mode .result-card,
+body.dark-mode .analysis-box,
+body.dark-mode .process-box,
+body.dark-mode .history-table {
+    background: #2a2a2a;
+    border-color: #444;
+    color: #ffffff;
+}
+
+body.dark-mode .history-table th {
+    background: #1a1a1a;
+}
+
+body.dark-mode .history-table td {
+    color: #e0e0e0;
+    border-bottom: 1px solid #333;
+}
+
+/* Default color for theme links in DARK mode - Fixed to ignore buttons */
+body.dark-mode a:not(.btn):not(.primary-btn):not(.btn-outline),
+body.dark-mode a:not(.btn):not(.primary-btn):not(.btn-outline):visited,
+body.dark-mode a:not(.btn):not(.primary-btn):not(.btn-outline):link {
+    color: #ffffff !important; /* White in dark mode */
+    border-bottom-color: #ffffff;
+}
+
+body.dark-mode .content a:not(.btn):not(.primary-btn):not(.btn-outline) {
+    color: #ffffff !important;
+}
+
+/* Hover effect for theme links in DARK mode */
+body.dark-mode a:not(.btn):not(.primary-btn):not(.btn-outline):hover,
+body.dark-mode .content a:hover {
+    color: #ffffff !important;
+    border-bottom-color: #E0E0E0 !important; /* Bright silver on hover */
+}
+
+/* DARK MODE SHINE ENHANCEMENT */
+body.dark-mode .top-nav::before, 
+body.dark-mode .sidebar::before, 
+body.dark-mode .hero::before, 
+body.dark-mode .footer::before, 
+body.dark-mode .login-box::before, 
+body.dark-mode .process-box::before,
+body.dark-mode .result-card::before,
+body.dark-mode .analysis-box::before {
+    background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.2), transparent);
+    animation: glintLoop 6s infinite ease-in-out;
+}
+
+/* Adjust theme toggle for inline use */
+.theme-toggle.inline-btn {
+    margin: 0;
+    width: auto;
+    display: inline-block;
+}

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <title>Logging Out...</title>
+</head>
+<body>
+
+<div class="content center">
+    <div class="process-box">
+        <h2>Logging Out</h2>
+        <div id="logout-loader" class="loader" style="display: none;"></div>
+        <p id="logout-status">Are you sure you want to end your session?</p>
+        <div id="logout-actions" class="buttons" style="justify-content: center;">
+            <button class="primary-btn" onclick="performLogout()">Yes, Logout</button>
+            <button class="btn-outline" onclick="history.back()">No, Cancel</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    function performLogout() {
+        const statusText = document.getElementById('logout-status');
+        const actionButtons = document.getElementById('logout-actions');
+        const loader = document.getElementById('logout-loader');
+
+        // Show loader and update UI
+        actionButtons.style.display = 'none';
+        loader.style.display = 'block';
+        statusText.innerText = "Securing your session and redirecting...";
+
+        // Clear all simulated session data
+        localStorage.removeItem('currentNews');
+        localStorage.removeItem('lastAnalysis');
+        
+        setTimeout(() => {
+            // Update message to confirm session is cleared
+            statusText.innerText = "Session Cleared!";
+            statusText.style.color = "#28a745"; // Success green from your style.css
+            
+            // Redirect to landing page after showing the confirmation
+            setTimeout(() => {
+                window.location = "/";
+            }, 1200);
+        }, 1000);
+    }
+</script>
+
+</body>
+</html>

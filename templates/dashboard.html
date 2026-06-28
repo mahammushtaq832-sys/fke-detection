@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header class="top-nav dashboard-nav">
+    <div class="nav-brand">
+        <img src="{{ url_for('static', filename='images/logo.png') }}" width="28" alt="Logo">
+        <div>
+            <span class="brand-name">Fake News Guard</span>
+            <p class="brand-tag">Verify articles instantly with AI-powered credibility checks.</p>
+        </div>
+    </div>
+
+    <div class="nav-actions">
+        <button id="theme-toggle-button" class="theme-toggle" onclick="toggleDarkMode()">🌙 Dark Mode</button>
+        <a class="btn-outline" href="/logout">Logout</a>
+    </div>
+</header>
+
+<div class="sidebar">
+    <h3>
+        <img src="{{ url_for('static', filename='images/logo.png') }}" width="25" alt="Logo">
+        Fake News
+    </h3>
+
+    <a class="active" href="/dashboard">
+        <img src="{{ url_for('static', filename='images/check.png') }}" alt="Check News"> Check News
+    </a>
+
+    <a href="/history">
+        <img src="{{ url_for('static', filename='images/history.png') }}" alt="History"> History
+    </a>
+
+    <a href="/favorites">
+        <img src="{{ url_for('static', filename='images/star.png') }}" alt="Favorites"> Favorites
+    </a>
+
+    <a href="/profile">
+        <img src="{{ url_for('static', filename='images/user.png') }}" alt="Profile"> Profile
+    </a>
+
+    <a href="/result">
+        <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Last Result"> Last Result
+    </a>
+</div>
+
+<div class="content">
+    <div class="dashboard-header">
+        <div>
+            <h1>News Verification Dashboard</h1>
+            <p>Paste an article or news item below to review credibility, cross-check sources, and identify suspicious patterns.</p>
+        </div>
+        <div class="dashboard-cta">
+            <a href="/surprise" class="btn">Explore Surprise</a>
+        </div>
+    </div>
+
+    <div class="cards-grid">
+        <div class="status-card">
+            <h3>Speed of Analysis</h3>
+            <p class="metric"><span>Fast</span> results in seconds</p>
+        </div>
+        <div class="status-card">
+            <h3>Model Trust</h3>
+            <p class="metric">AI + Web Crosscheck</p>
+        </div>
+        <div class="status-card">
+            <h3>Safety First</h3>
+            <p class="metric">Reliable review for every article</p>
+        </div>
+    </div>
+
+    <div class="dashboard-grid">
+        <section class="dashboard-panel">
+            <h2>Analyze News</h2>
+            <p>Paste the text you want to verify, then click analyze to produce a credibility report.</p>
+
+            <div id="status-msg" class="status-msg"></div>
+
+            <textarea id="news-input" placeholder="Paste news text or article links here..." oninput="updateWordCount()"></textarea>
+            <div class="panel-footer">
+                <span id="word-count">Words: 0/100</span>
+                <button class="primary-btn" onclick="analyze()">Analyze News</button>
+            </div>
+        </section>
+
+        <section class="dashboard-panel dashboard-summary">
+            <h2>What You Get</h2>
+            <p>Each verification run combines model confidence, source cross-checking, and pattern analysis so you can trust the result.</p>
+            <div class="summary-list">
+                <div>
+                    <strong>AI Model Review</strong>
+                    <p>Evaluate the likelihood that the text may be misleading.</p>
+                </div>
+                <div>
+                    <strong>Source Crosscheck</strong>
+                    <p>Check fact sources and news reliability signals.</p>
+                </div>
+                <div>
+                    <strong>Language Risk</strong>
+                    <p>Detect clickbait and risky wording patterns.</p>
+                </div>
+            </div>
+            <a href="/history" class="btn-outline">View History</a>
+        </section>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

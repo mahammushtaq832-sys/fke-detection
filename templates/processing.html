@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+
+    <h3>
+        <img src="{{ url_for('static', filename='images/logo.png') }}" width="25">
+        Fake News
+    </h3>
+
+    <a href="/">
+        <img src="{{ url_for('static', filename='images/check.png') }}"> Check News
+    </a>
+
+    <a href="/history">
+        <img src="{{ url_for('static', filename='images/history.png') }}"> History
+    </a>
+
+    <a href="/favorites">
+        <img src="{{ url_for('static', filename='images/star.png') }}"> Favorites
+    </a>
+
+    <a href="/profile">
+        <img src="{{ url_for('static', filename='images/user.png') }}"> Profile
+    </a>
+
+    <a href="/result">
+        <img src="{{ url_for('static', filename='images/logo.png') }}"> Last Result
+    </a>
+
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="content center">
+
+    <div class="process-box">
+
+        <h2>Analyzing News</h2>
+
+        <div class="loader"></div>
+         <!-- LOADING GIF ADDED HERE -->
+        
+        <p>Please wait while AI is processing your news...</p>
+
+        <small>This may take a few seconds</small>
+
+    </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+<script>
+    // This starts the "wait" for the model
+    window.onload = startModelAnalysis;
+</script>
+</body>
+</html>

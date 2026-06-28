@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<title>How It Works - Fake News Detection</title>
+</head>
+<body>
+
+<header class="top-nav">
+    <div class="logo">
+        <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Logo">
+        Fake News Detection
+    </div>
+    <div class="nav-links">
+        <a href="/">&larr; Back to Home</a>
+        <a class="btn" href="/login">Get Started</a>
+    </div>
+</header>
+
+<div style="max-width: 900px; margin: 60px auto; padding: 0 20px;">
+    <h1 style="text-align: center; color: #333; margin-bottom: 10px;">How It Works</h1>
+    <p style="text-align: center; color: #666; margin-bottom: 20px;">A transparent look at our AI-driven verification process.</p>
+    
+    <div style="text-align: center; margin-bottom: 50px;">
+        <a href="#step-1" style="color: #6C96BF; text-decoration: none; margin: 0 10px;">Step 1</a> |
+        <a href="#step-2" style="color: #6C96BF; text-decoration: none; margin: 0 10px;">Step 2</a> |
+        <a href="#step-3" style="color: #6C96BF; text-decoration: none; margin: 0 10px;">Step 3</a> |
+        <a href="#step-4" style="color: #6C96BF; text-decoration: none; margin: 0 10px;">Step 4</a>
+    </div>
+
+    <div class="result-card" id="step-1">
+        <div class="result-header">
+            <div style="font-size: 40px; font-weight: bold; color: #6C96BF; margin-right: 20px; opacity: 0.5;">01</div>
+            <div>
+                <h3 style="color: #6C96BF;">Input Your Content</h3>
+                <p>Simply paste the text of the article, a social media post, or a URL into the detection dashboard.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="result-card" id="step-2">
+        <div class="result-header">
+            <div style="font-size: 40px; font-weight: bold; color: #6C96BF; margin-right: 20px; opacity: 0.5;">02</div>
+            <div>
+                <h3 style="color: #6C96BF;">AI Deep Scan</h3>
+                <p>Our machine learning model analyzes linguistic patterns, source credibility, and cross-references data points against verified databases.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="result-card" id="step-3">
+        <div class="result-header">
+            <div style="font-size: 40px; font-weight: bold; color: #6C96BF; margin-right: 20px; opacity: 0.5;">03</div>
+            <div>
+                <h3 style="color: #6C96BF;">Instant Verification</h3>
+                <p>Within seconds, you receive a confidence score and a detailed report explaining the authenticity of the news.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="result-card" id="step-4">
+        <div class="result-header">
+            <div style="font-size: 40px; font-weight: bold; color: #6C96BF; margin-right: 20px; opacity: 0.5;">04</div>
+            <div>
+                <h3 style="color: #6C96BF;">Manage Your Results</h3>
+                <p>Stay organized and keep your findings safe using our built-in management tools:</p>
+                <ul style="color: #666; font-size: 14px; line-height: 1.8; padding-left: 20px; margin-top: 10px;">
+                    <li><strong>Save Result:</strong> Click "Save Result" to archive your analysis in the History tab for long-term tracking.</li>
+                    <li><strong>Download Report:</strong> Generate a physical text report of your analysis to share or keep for your records.</li>
+                    <li><strong>Add to Favorites:</strong> Use the "Add to Favorites" button to pin the most critical articles to your Favorites dashboard.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="footer">
+    <div class="footer-content">
+        <div class="footer-about">
+            <div class="footer-logo">
+                <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Logo">
+                Fake News Detection
+            </div>
+            <p>Our platform leverages state-of-the-art AI technology to help you navigate the complex world of digital information. We provide instant, accurate credibility checks to protect users from the spread of misinformation.</p>
+        </div>
+        <div class="footer-contact">
+            <h3>Stay Connected</h3>
+            <div class="footer-social-links">
+                <a href="https://www.linkedin.com/in/maham-mushtaq-969121349?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank"><img src="{{ url_for('static', filename='images/linkedin.png') }}" alt="LinkedIn"></a>
+                <a href="https://www.instagram.com/jhopearmy_78?igsh=MTNnajRpZWlrcHd1NA==" target="_blank"><img src="{{ url_for('static', filename='images/instagram.png') }}" alt="Instagram"></a>
+                <a href="mailto:mahammushtaq832@gmail.com"><img src="{{ url_for('static', filename='images/gmail.png') }}" alt="Gmail"></a>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        &copy; 2024 Fake News Detection. All rights reserved.
+    </div>
+</footer>
+
+</body>
+</html>

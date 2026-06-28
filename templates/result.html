@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        body {
+            background: radial-gradient(circle at top, #f9fafc 0%, #dce5ef 100%);
+        }
+
+        .result-card {
+            background: rgba(255, 255, 255, 0.95);
+            border: 1px solid rgba(149, 165, 166, 0.2);
+            box-shadow: 0 18px 40px rgba(79, 93, 109, 0.12);
+            border-radius: 24px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .result-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 22px 50px rgba(79, 93, 109, 0.16);
+        }
+
+        .result-card h3 {
+            margin-top: 0;
+            color: #2f3b4f;
+        }
+
+        .score-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 18px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.85);
+            box-shadow: inset 0 0 0 1px rgba(99, 110, 114, 0.08);
+            font-size: 0.95em;
+            color: #4a5568;
+            margin-top: 10px;
+        }
+
+        .metric-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+        }
+
+        .metric-block {
+            background: #fcfdff;
+            border: 1px solid rgba(142, 156, 173, 0.18);
+            border-radius: 18px;
+            padding: 18px 20px;
+            min-height: 130px;
+        }
+
+        .metric-block h4 {
+            margin: 0 0 10px;
+            color: #3c4a63;
+            font-size: 1.05em;
+        }
+
+        .metric-block p {
+            margin: 0;
+            color: #5f6f85;
+        }
+
+        .progress-bar {
+            background: #e9eef4;
+            border-radius: 999px;
+            height: 10px;
+            overflow: hidden;
+            margin-top: 14px;
+        }
+
+        .progress-bar div {
+            height: 100%;
+            border-radius: 999px;
+            transition: width 0.5s ease;
+        }
+
+        .hero-score {
+            color: #1f2a3d;
+            font-size: 1.2em;
+            margin-top: 10px;
+        }
+
+        .summary-text {
+            color: #556074;
+            margin-top: 14px;
+            line-height: 1.7;
+        }
+
+        .magic-glow-real {
+            border: 2px solid #28a745;
+            animation: pulse-green 2s infinite;
+            background: linear-gradient(180deg, rgba(40,167,69,0.1), rgba(255,255,255,0.95));
+        }
+
+        .magic-glow-fake {
+            border: 2px solid #dc3545;
+            animation: pulse-red 2s infinite;
+            background: linear-gradient(180deg, rgba(220,53,69,0.1), rgba(255,255,255,0.95));
+        }
+
+        @keyframes pulse-green {
+            0% { box-shadow: 0 0 0 0 rgba(40,167,69,0.35); }
+            70% { box-shadow: 0 0 0 20px rgba(40,167,69,0); }
+            100% { box-shadow: 0 0 0 0 rgba(40,167,69,0); }
+        }
+
+        @keyframes pulse-red {
+            0% { box-shadow: 0 0 0 0 rgba(220,53,69,0.35); }
+            70% { box-shadow: 0 0 0 20px rgba(220,53,69,0); }
+            100% { box-shadow: 0 0 0 0 rgba(220,53,69,0); }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="content">
+
+    <h2 style="text-align: center; color: #333; margin-bottom: 30px;">🕵️ Analysis Result</h2>
+
+    <!-- ANALYZED TEXT -->
+    <div class="result-card" style="margin-bottom: 30px; padding: 20px; background: #f9f9f9; border-radius: 10px;">
+        <h3 style="color: #333;">📝 Analyzed Text</h3>
+        <p id="analyzedText" style="font-style: italic; color: #555;"></p>
+    </div>
+
+    <!-- VERDICT MESSAGE -->
+    <div id="verdictMessage" class="result-card" style="text-align: center; padding: 20px; margin-bottom: 30px; border-radius: 10px;">
+        <p id="messageText" style="font-size: 1.2em; font-weight: bold;"></p>
+    </div>
+
+    <!-- FINAL RESULT -->
+    <div id="verdictCard" class="result-card" style="text-align:center; padding:35px; margin-bottom: 30px;">
+        <h1 id="finalStatus" style="font-size: 3em; margin: 0;">---</h1>
+        <div class="score-pill" id="finalTrustLabel">Credibility Index</div>
+        <p id="finalConfidence" class="hero-score">--%</p>
+        <p class="summary-text" id="finalSummary">A quick credibility snapshot from our combined AI review.</p>
+        <div id="emoji" style="font-size: 4em; margin-top: 20px;">🤔</div>
+    </div>
+
+    <!-- ANALYSIS BREAKDOWN -->
+    <div class="metric-row">
+        <div class="metric-block">
+            <h4>🤖 Model Trust</h4>
+            <p id="mlResult">---</p>
+            <div class="progress-bar"><div id="mlBar" style="width: 0%; background: #6C96BF;"></div></div>
+        </div>
+
+        <div class="metric-block">
+            <h4>🔍 Crosscheck Score</h4>
+            <p id="googleResult">---</p>
+            <div class="progress-bar"><div id="googleBar" style="width: 0%; background: #34A853;"></div></div>
+        </div>
+
+        <div class="metric-block">
+            <h4>🎯 Pattern Risk</h4>
+            <p id="keywordResult">---</p>
+            <div class="progress-bar"><div id="keywordBar" style="width: 0%; background: #EA4335;"></div></div>
+        </div>
+    </div>
+
+    <br>
+    <div style="text-align: center;">
+        <a href="/dashboard" class="btn" style="padding: 12px 24px; font-size: 1.1em;">🔄 Check Another News</a>
+    </div>
+
+</div>
+
+<script>
+function displayAnalysisResult() {
+
+    const analysis = JSON.parse(localStorage.getItem("lastAnalysis"));
+    const newsText = localStorage.getItem("currentNews");
+
+    if (!analysis) {
+        alert("No result found. Returning to dashboard.");
+        window.location.href = '/dashboard';
+        return;
+    }
+
+    // DISPLAY ANALYZED TEXT
+    document.getElementById("analyzedText").innerText = newsText || "No text provided";
+
+    // FINAL RESULT
+    const finalStatus = analysis.final_result.status;
+    const finalConfidence = analysis.final_result.confidence;
+
+    document.getElementById("finalStatus").innerText = finalStatus;
+    document.getElementById("finalConfidence").innerText = finalConfidence + "%";
+
+    // VERDICT MESSAGE
+    let message = "";
+    if (finalStatus === "FAKE") {
+        message = "❌ No, this appears to be fake news. Please verify information from reliable sources before sharing.";
+    } else if (finalStatus === "REAL") {
+        message = "✅ This appears to be legitimate news. However, always cross-check with multiple sources.";
+    } else {
+        message = "🤔 This news is uncertain. More verification needed.";
+    }
+    document.getElementById("messageText").innerText = message;
+    document.getElementById("finalSummary").innerText = finalStatus === "REAL"
+        ? "This article is likely credible based on AI analysis and external verification."
+        : finalStatus === "FAKE"
+            ? "This article has multiple risk signals and should be treated with caution."
+            : "The available signals are mixed, so further verification is recommended.";
+
+    // ML RESULT
+    const mlConfidence = analysis.ml_result.confidence;
+
+    document.getElementById("mlResult").innerText =
+        "Model trust level: " + mlConfidence + "%";
+
+    document.getElementById("mlBar").style.width =
+        mlConfidence + "%";
+
+    // GOOGLE RESULT
+    const googleScore = analysis.google_result.score;
+
+    document.getElementById("googleResult").innerText =
+        "Crosscheck score: " + googleScore + "%";
+
+    document.getElementById("googleBar").style.width =
+        googleScore + "%";
+
+    // KEYWORD RESULT
+    const keywordScore = analysis.keyword_result.score;
+
+    document.getElementById("keywordResult").innerText =
+        "Pattern risk: " + keywordScore + "%";
+
+    document.getElementById("keywordBar").style.width =
+        keywordScore + "%";
+
+    // GLOW EFFECT
+    const card = document.getElementById("verdictCard");
+    const emoji = document.getElementById("emoji");
+
+    card.classList.remove("magic-glow-real", "magic-glow-fake");
+
+    if (finalStatus === "REAL") {
+        card.classList.add("magic-glow-real");
+        emoji.innerText = "✅";
+    } else if (finalStatus === "FAKE") {
+        card.classList.add("magic-glow-fake");
+        emoji.innerText = "❌";
+    } else {
+        emoji.innerText = "🤔";
+    }
+
+}
+
+window.addEventListener('load', function() {
+    displayAnalysisResult();
+
+    if (window.history && window.history.pushState) {
+        window.history.pushState({ page: 'result' }, null, window.location.href);
+
+        window.addEventListener('popstate', function(event) {
+            if (!event.state || event.state.page !== 'result') {
+                window.location.href = '/dashboard';
+            }
+        });
+    }
+});
+</script>
+
+</body>
+</html>

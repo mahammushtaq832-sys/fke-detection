@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<title>Surprise - Age & Star Finder</title>
+</head>
+<body>
+<div class="sidebar">
+    <h3>
+        <img src="{{ url_for('static', filename='images/logo.png') }}" width="25">
+        Fake News
+    </h3>
+    <a href="/dashboard">
+        <img src="{{ url_for('static', filename='images/check.png') }}"> Check News
+    </a>
+    <a href="/history">
+        <img src="{{ url_for('static', filename='images/history.png') }}"> History
+    </a>
+    <a href="/favorites">
+        <img src="{{ url_for('static', filename='images/star.png') }}"> Favorites
+    </a>
+    <a href="/profile">
+        <img src="{{ url_for('static', filename='images/user.png') }}"> Profile
+    </a>
+
+</div>
+
+<div class="content">
+    <div class="login-box surprise-card" style="width: 450px; position: relative; overflow: visible; margin-top: 50px; background: linear-gradient(145deg, #3d3d3d, #555555); border-color: #666;">
+        <h2 style="color: #ffffff; text-align: center;">🎁 Your Surprise</h2>
+        <p style="color: #bdc3c7; font-size: 14px; text-align: center; margin-bottom: 25px;">Enter your birth details to reveal your secrets!</p>
+
+        <div id="surprise-form">
+            <div class="age-finder-inputs" style="display: flex; gap: 10px; justify-content: center;">
+                <input type="number" id="birth-day" placeholder="Day" min="1" max="31" style="width: 80px;">
+                <input type="number" id="birth-month" placeholder="Month" min="1" max="12" style="width: 80px;">
+                <input type="number" id="birth-year" placeholder="Year" min="1900" max="2025" style="width: 100px;">
+            </div>
+            <button class="primary-btn" style="width: 100%; margin-top: 25px;" onclick="calculateAgeInfo()">Find Out Now ✨</button>
+        </div>
+
+        <div id="confetti-container" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none;"></div>
+
+        <div id="age-result" style="display: none; margin-top: 25px;">
+            <!-- Results injected here -->
+        </div>
+
+        <audio id="surprise-music" src="{{ url_for('static', filename='sounds/surprise.mp3') }}" preload="auto"></audio>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+<script>window.onload = checkSurpriseLink;</script>
+</body>
+</html>

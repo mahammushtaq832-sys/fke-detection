@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="sidebar">
+
+    <h3>
+        <img src="{{ url_for('static', filename='images/logo.png') }}" width="25" style="vertical-align:middle;">
+        Fake News
+    </h3>
+
+    <a href="/dashboard">
+        <img src="{{ url_for('static', filename='images/check.png') }}"> Check News
+    </a>
+
+    <a href="/history">
+        <img src="{{ url_for('static', filename='images/history.png') }}"> History
+    </a>
+
+    <a href="/favorites">
+        <img src="{{ url_for('static', filename='images/star.png') }}"> Favorites
+    </a>
+
+    <a href="/profile">
+        <img src="{{ url_for('static', filename='images/user.png') }}"> Profile
+    </a>
+
+    <a href="/result">
+        <img src="{{ url_for('static', filename='images/logo.png') }}"> Last Result
+    </a>
+
+</div>
+<div class="content">
+    <h2>Saved Results History</h2>
+    <p style="color: #666; margin-bottom: 20px;">Review your previously analyzed news articles and their credibility scores.</p>
+
+    <table class="history-table">
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>News Excerpt</th>
+                <th>Result</th>
+                <th>Confidence</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>2024-05-20</td>
+                <td>"Scientists discover new way to..."</td>
+                <td><span class="badge real">REAL</span></td>
+                <td>92.45%</td>
+                <td class="action-cell">
+                    <a href="/result" class="nav-links" style="margin:0; font-size: 13px; color: #6C96BF;">View Details</a>
+                    <button class="delete-icon-btn" onclick="this.closest('tr').remove()" title="Delete Result">&#128465;</button>
+                </td>
+            </tr>
+            <tr>
+                <td>2024-05-18</td>
+                <td>"Local government announces new tax on..."</td>
+                <td><span class="badge fake">FAKE</span></td>
+                <td>88.12%</td>
+                <td class="action-cell">
+                    <a href="#" class="nav-links" style="margin:0; font-size: 13px; color: #6C96BF;">View Details</a>
+                    <button class="delete-icon-btn" onclick="this.closest('tr').remove()" title="Delete Result">&#128465;</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- FOOTER -->
+    <footer class="footer" style="margin-left: -40px; margin-right: -40px; margin-bottom: -40px; margin-top: 60px;">
+        <div class="footer-content">
+            <div class="footer-about">
+                <div class="footer-logo">
+                    <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Logo">
+                    Fake News Detection
+                </div>
+                <p>Our platform leverages state-of-the-art AI technology to help you navigate the complex world of digital information. We provide instant, accurate credibility checks to protect users from the spread of misinformation.</p>
+            </div>
+            <div class="footer-contact">
+                <h3>Stay Connected</h3>
+                <div class="footer-social-links">
+                    <a href="https://www.linkedin.com/in/maham-mushtaq-969121349?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank"><img src="{{ url_for('static', filename='images/linkedin.png') }}" alt="LinkedIn"></a>
+                    <a href="https://www.instagram.com/jhopearmy_78?igsh=MTNnajRpZWlrcHd1NA==" target="_blank"><img src="{{ url_for('static', filename='images/instagram.png') }}" alt="Instagram"></a>
+                    <a href="mailto:mahammushtaq832@gmail.com"><img src="{{ url_for('static', filename='images/gmail.png') }}" alt="Gmail"></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2024 Fake News Detection. All rights reserved.
+        </div>
+    </footer>
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
